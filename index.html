@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Для Аруым — Aruym Story</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.min.css" />
+</head>
+<body oncontextmenu="return false">
+  <div class="sparkle-bg"></div>
+  <div id="heartField" class="heart-field" aria-hidden="true"></div>
+  <button id="secretButton" class="secret-button" aria-label="Секретное сердечко">💗</button>
+  <div id="secretToast" class="secret-toast" role="status"></div>
+
+  <main id="app">
+    <section id="telegramScene" class="screen telegram-screen active" aria-label="Telegram-сцена">
+      <div class="phone-shell">
+        <div class="tg-app">
+          <header class="tg-header">
+            <button class="tg-back" aria-label="Назад">‹</button>
+            <div class="tg-avatar">А</div>
+            <div class="tg-user">
+              <div class="tg-name">Арлан 🤓</div>
+              <div class="tg-status">был недавно</div>
+            </div>
+            <div class="tg-actions">⋯</div>
+          </header>
+
+          <div id="chatList" class="tg-chat"></div>
+
+          <div id="replyArea" class="reply-area hidden">
+            <button class="reply-button" data-reply="ау?">ау?</button>
+            <button class="reply-button" data-reply="го">го</button>
+          </div>
+
+          <footer class="tg-input-bar">
+            <span class="tg-clip">⌕</span>
+            <span class="tg-placeholder">Сообщение</span>
+            <span class="tg-mic">◉</span>
+          </footer>
+        </div>
+      </div>
+    </section>
+
+    <section id="loadingScene" class="screen loading-screen" aria-label="Загрузка воспоминаний">
+      <div class="loading-card">
+        <div class="loading-title">Загрузка воспоминаний...</div>
+        <div class="loading-bar" aria-hidden="true"><span id="loadingProgress"></span></div>
+        <div id="loadingPercent" class="loading-percent">0%</div>
+        <div id="loadingCaption" class="loading-caption">готовлю кое-что тёплое</div>
+      </div>
+    </section>
+
+    <section id="revealScene" class="screen reveal-screen" aria-label="Переход">
+      <div class="hero-bg" role="img" aria-label="Общая фотография"></div>
+      <div class="hero-overlay"></div>
+      <div class="reveal-content">
+        <p class="eyebrow">Aruym Story</p>
+        <div class="big-heart">❤</div>
+        <h1>Это маленькая история о тебе.</h1>
+        <p>И о том, как сильно я тебя люблю.</p>
+        <button id="enterStoryBtn" class="primary-button">Открыть историю</button>
+      </div>
+    </section>
+
+    <section id="storyScene" class="story-scene" aria-label="История">
+      <audio id="bgMusic" src="assets/music/song.mp3" preload="metadata" loop></audio>
+
+      <button id="musicToggle" class="music-toggle" aria-label="Включить или выключить музыку">
+        <span id="musicIcon">♫</span>
+        <span id="musicText">музыка</span>
+      </button>
+
+      <section class="intro-section section-card">
+        <p class="eyebrow">Для Аруым</p>
+        <h2>Фотографии, которые держатся не на нитках, а на моём сердце.</h2>
+        <div class="cute-divider"><span>❤</span><span>✦</span><span>❤</span></div>
+        <p>Здесь нет ничего случайного. Только моменты, которые я хочу сохранить.</p>
+      </section>
+
+      <section class="tree-section" aria-label="Фото на нитках">
+        <div class="cartoon-sky" aria-hidden="true">
+          <div class="sun-face">☀</div>
+          <div class="cloud cloud-one">☁</div>
+          <div class="cloud cloud-two">☁</div>
+        </div>
+        <div class="tree-top">
+          <div class="branch branch-one"></div>
+          <div class="branch branch-two"></div>
+          <div class="branch branch-three"></div>
+        </div>
+        <div id="hangingGallery" class="hanging-gallery"></div>
+        <div class="compliment-box">
+          <span>сейчас на нитке:</span>
+          <p id="activeCompliment"></p>
+        </div>
+      </section>
+
+      <section class="timeline-section section-card reveal-on-scroll" aria-label="Карта воспоминаний">
+        <p class="eyebrow">карта воспоминаний</p>
+        <h2>Наши маленькие главы</h2>
+        <div id="timelineList" class="timeline-list"></div>
+      </section>
+
+      <section class="karaoke-section section-card reveal-on-scroll" aria-label="Текст под музыку">
+        <p class="eyebrow">под музыку</p>
+        <div id="karaokeLine" class="karaoke-line">Нажми на музыку — и история станет теплее.</div>
+      </section>
+
+      <section class="chapters-section" aria-label="Главы истории">
+        <div class="section-heading">
+          <p class="eyebrow">главы</p>
+          <h2>Наши моменты</h2>
+        </div>
+        <div id="chaptersList" class="chapters-list"></div>
+      </section>
+
+      <section class="letter-section section-card reveal-on-scroll" aria-label="Письмо">
+        <div id="letterEnvelope" class="letter-envelope">
+          <div class="envelope-art" aria-hidden="true">
+            <div class="envelope-flap"></div>
+            <div class="envelope-body">💌</div>
+          </div>
+          <p class="eyebrow">финал</p>
+          <h2>Письмо для Аруым</h2>
+          <p>Я оставил самое важное напоследок.</p>
+          <button id="openLetterBtn" class="primary-button">Открыть письмо</button>
+        </div>
+
+        <div id="letterContent" class="letter-content hidden">
+          <p class="eyebrow">письмо</p>
+          <h2>Аруым,</h2>
+          <div id="finalLetter" class="letter-text"></div>
+          <p class="signature">Твой достойный парень,<br>Арлан 🤓</p>
+          <p class="ps-line">P.S. Если ты дочитала до конца — знай: достойный парень всё ещё очень сильно тебя любит.</p>
+          <div class="final-actions">
+            <button class="primary-button final-choice" data-final="love">Я тоже тебя люблю</button>
+            <button class="primary-button secondary final-choice" data-final="worthy">Достойный парень)</button>
+          </div>
+          <div id="finalReaction" class="final-reaction" aria-live="polite"></div>
+          <button id="restartBtn" class="primary-button secondary restart-button">Пройти историю ещё раз</button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="js/app.min.js" defer></script>
+</body>
+</html>
